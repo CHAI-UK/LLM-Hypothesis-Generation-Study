@@ -1,0 +1,48 @@
+# Dialogue (Figure 5): five turns of ideator <-> judge critique.
+#
+# Per topic: one focal set of 50 papers. Turn 1: the ideator writes 20 papers.
+# Turns 2-5: the judge critiques the previous turn's papers (as a batch) and
+# the ideator writes 20 fresh papers given the focal set, that critique and
+# every title so far. A judge answer of is_done=true ends the dialogue early.
+# Each turn is scored with untruncated ONS and two distances.
+
+name: dialogue
+corpus: openalex_10k
+
+focal:
+  strategy: random
+  sizes: [50]
+  seed: 42
+
+generation:
+  mode: dialogue
+  n_turns: 5
+  n_generated: 20             # per turn
+  batch_size: 10
+  reasoning: omit
+  ideator:
+    prompt: dialogue/ideator/neutral
+    temperature: 0.8
+    max_output_tokens: 16000
+  judge:
+    prompt: dialogue/judge/neutral       # system.json + format.json
+    criteria: dialogue/judge/criteria
+    temperature: 0.3
+    max_output_tokens: 4096
+
+# Runs are named after the ideator; the other model is the judge.
+runs:
+  gemini-3.1-flash-lite:
+    ideator: {model: gemini-3.1-flash-lite, provider: openrouter}
+    judge:   {model: gpt-5.4-nano,          provider: openai}
+  gpt-5.4-nano:
+    ideator: {model: gpt-5.4-nano,          provider: openai}
+    judge:   {model: gemini-3.1-flash-lite, provider: openrouter}
+
+# Every turn shares the one focal set, so one held-out set and one PCA per
+# topic serve all turns and both runs.
+ons:
+  holdout_n: 1000
+  holdout_seed: 42
+  pca_n: 200
+  pca_seed: 42

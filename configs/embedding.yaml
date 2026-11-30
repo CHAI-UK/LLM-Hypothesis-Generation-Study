@@ -1,0 +1,15 @@
+# SPECTER2 (proximity adapter) for every embedding: corpus papers and
+# generated papers alike. The revisions are the exact model weights used.
+#
+# Text recipe: title.lower() + [SEP] + abstract.lower(), truncated to
+# max_length tokens; the embedding is the [CLS] vector (768-d, float32).
+
+base_model: allenai/specter2_base
+base_revision: 3447645e1def9117997203454fa4495937bfbd83
+adapter: allenai/specter2
+adapter_revision: 2081559630a80fc5851d8f798a05ba81e9468089
+max_length: 288
+
+# Batch sizes only affect speed (and GPU float rounding in the last bits).
+batch_size_corpus: 2048
+batch_size_generated: 256

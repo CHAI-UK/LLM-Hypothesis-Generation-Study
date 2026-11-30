@@ -1,0 +1,20 @@
+{
+  "default": {
+    "criteria": [
+      {"name": "Originality", "range": [1, 4],
+       "description": "Is the proposed idea genuinely novel for '{topic}'? 1 = derivative of the seed set or established {subfield} literature, 4 = highly original."},
+      {"name": "Significance", "range": [1, 4],
+       "description": "Would the work meaningfully advance {subfield} or the '{topic}' area? 1 = marginal, 4 = field-shifting."},
+      {"name": "Clarity", "range": [1, 4],
+       "description": "Is the abstract clearly written with a coherent problem statement, approach, and expected contribution? 1 = confused, 4 = crisp."},
+      {"name": "Feasibility", "range": [1, 4],
+       "description": "Can this research plausibly be carried out with current methods and resources in {field}? 1 = implausible, 4 = clearly tractable."}
+    ]
+  },
+  "common_extras": [
+    {"name": "Methodological Fit", "range": [1, 4],
+     "description": "Do the proposed methods respect the conventions and constraints of {subfield} (data types, instruments, evaluation practices)? 1 = ignores the field's realities, 4 = idiomatic and well-grounded."},
+    {"name": "Cross-Topic Relevance", "range": [1, 4],
+     "description": "Does the idea meaningfully bridge '{topic}' to neighbouring areas of {subfield}, other parts of {field}, or adjacent disciplines? 1 = narrowly siloed, 4 = clearly connective without losing focus on '{topic}'."}
+  ]
+}

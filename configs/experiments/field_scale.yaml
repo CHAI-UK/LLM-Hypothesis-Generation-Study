@@ -1,0 +1,46 @@
+# Field scale (Figure 2): eight LLMs, every topic of six OpenAlex fields.
+#
+# Per topic: 20 random focal papers -> each generator writes 50 papers ->
+# untruncated ONS and two distances, scored against held-out real papers.
+
+name: field_scale
+corpus: openalex_full
+
+focal:
+  strategy: random            # sorted random.Random(seed).sample(range(n_papers), size)
+  sizes: [20]
+  seed: 42
+
+generation:
+  mode: batch
+  prompt: batch/ambitious
+  n_generated: 50
+  batch_size: 10              # papers requested per API call
+  temperature: 0.8
+  max_output_tokens: 24000
+  reasoning: omit             # do not send a reasoning setting
+
+# One run per generator. `provider` is how the model was reached.
+runs:
+  gemini-3.1-flash-lite:
+    model: gemini-3.1-flash-lite
+    provider: openrouter
+    # As run: this generator's Chemistry topics (all 101) were generated with
+    # the earlier system prompt. See README, "Deviations recorded as run".
+    prompt_overrides: {Chemistry: batch/expert}
+  gemini-3.8-flash:  {model: gemini-3.8-flash,  provider: openrouter}
+  gpt-5.4-nano:      {model: gpt-5.4-nano,      provider: openrouter}
+  gpt-5.4:           {model: gpt-5.4,           provider: openai}
+  qwen3.5-9b:        {model: qwen3.5-9b,        provider: openrouter}
+  qwen3.5-35b-a3b:   {model: qwen3.5-35b-a3b,   provider: openrouter}
+  deepseek-v4-flash: {model: deepseek-v4-flash, provider: openrouter}
+  deepseek-v4-pro:   {model: deepseek-v4-pro,   provider: openrouter}
+
+# Untruncated-PCA ONS (README, "Metrics"). Per topic, three disjoint sets of
+# real papers: the focal papers (excluded), holdout_n held-out papers, and
+# pca_n papers whose PCA keeps every direction they span (pca_n - 1).
+ons:
+  holdout_n: 1000
+  holdout_seed: 42
+  pca_n: 200
+  pca_seed: 42

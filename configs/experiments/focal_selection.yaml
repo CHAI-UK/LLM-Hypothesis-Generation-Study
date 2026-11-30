@@ -1,0 +1,36 @@
+# Focal selection (Figure 4): which 20 papers the model is shown.
+#
+# Per topic: three focal sets of 20 papers -- `closest` (the 20 nearest the
+# topic's embedding centroid), `random`, and `farthest` (the 20 farthest) ->
+# 50 generated papers per set and generator -> untruncated ONS and two
+# distances against held-out papers.
+
+name: focal_selection
+corpus: openalex_10k
+
+focal:
+  strategy: centroid_selection
+  methods: [random, closest, farthest]   # random: sorted random.Random(seed).sample(range(n), size)
+  size: 20
+  seed: 42
+
+generation:
+  mode: batch
+  prompt: batch/expert
+  n_generated: 50
+  batch_size: 10
+  temperature: 0.8
+  max_output_tokens: 24000
+  reasoning: omit
+
+runs:
+  gemini-3.1-flash-lite: {model: gemini-3.1-flash-lite, provider: openrouter}
+  gpt-5.4-nano:          {model: gpt-5.4-nano,          provider: openai}
+
+# The excluded set is the union of the three focal sets (up to 60 papers), so
+# all three arms are scored against the same held-out papers and PCA.
+ons:
+  holdout_n: 1000
+  holdout_seed: 42
+  pca_n: 200
+  pca_seed: 42

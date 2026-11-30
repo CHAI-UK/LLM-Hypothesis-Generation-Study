@@ -1,0 +1,127 @@
+# The 86-topic corpus behind focal_count, focal_selection, dialogue and personas:
+# for every subfield of six OpenAlex fields, its largest topic (by paper count in
+# the OpenAlex snapshot of 2026-06-26), sampled down to at most 10,000 papers.
+#
+# Built by `python run.py corpus build configs/corpora/openalex_10k.yaml` from a
+# local copy of the OpenAlex works snapshot (README, "Corpora"). Within a topic,
+# matching works are ordered by DuckDB's hash(id || ':' || seed) and the first
+# `count` that pass the filters are kept, so a topic's `seed` below fixes its
+# sample for a given snapshot. A newer snapshot gives a slightly different corpus.
+#
+# Papers are written to <data_root>/corpus/openalex_10k/papers/<field>/<subfield>/<topic_id>.json.
+
+name: openalex_10k
+format: json                 # one {metadata, papers} JSON file per topic
+# Experiments index the topic's papers after dropping any with an empty title
+# or abstract; embeddings follow the same order.
+drop_empty_title_or_abstract: true
+
+build:
+  snapshot_date: "2026-06-26"
+  from_publication_date: "2005-01-01"
+  to_publication_date: null
+  work_type: article
+  language: en
+  count: 10000
+  oversample_factor: 5       # rows read per topic = count * oversample_factor
+  fields: [title, abstract, publication_date, publication_venue]
+  required_fields: [title, abstract]
+  require_english_text: true
+  require_clean_text: true
+
+fields:
+  Biochemistry_Genetics_and_Molecular_Biology: {name: "Biochemistry, Genetics and Molecular Biology", domain: "Life Sciences"}
+  Chemistry: {name: "Chemistry", domain: "Physical Sciences"}
+  Earth_and_Planetary_Sciences: {name: "Earth and Planetary Sciences", domain: "Physical Sciences"}
+  Materials_Science: {name: "Materials Science", domain: "Physical Sciences"}
+  Medicine: {name: "Medicine", domain: "Health Sciences"}
+  Physics_and_Astronomy: {name: "Physics and Astronomy", domain: "Physical Sciences"}
+
+# subfield_id / topic_id are OpenAlex ids (https://openalex.org/subfields/<id>, https://openalex.org/<id>).
+topics:
+  - {field: Biochemistry_Genetics_and_Molecular_Biology, subfield: Aging, subfield_id: 1302, subfield_name: "Aging", topic_id: T10676, topic: "Genetics, Aging, and Longevity in Model Organisms", seed: 327829209}
+  - {field: Biochemistry_Genetics_and_Molecular_Biology, subfield: Biochemistry, subfield_id: 1303, subfield_name: "Biochemistry", topic_id: T11481, topic: "Sulfur Compounds in Biology", seed: 419037253}
+  - {field: Biochemistry_Genetics_and_Molecular_Biology, subfield: Biophysics, subfield_id: 1304, subfield_name: "Biophysics", topic_id: T11324, topic: "Spectroscopy Techniques in Biomedical and Chemical Research", seed: 1729669024}
+  - {field: Biochemistry_Genetics_and_Molecular_Biology, subfield: Biotechnology, subfield_id: 1305, subfield_name: "Biotechnology", topic_id: T12996, topic: "Cancer Research and Treatments", seed: 1329765949}
+  - {field: Biochemistry_Genetics_and_Molecular_Biology, subfield: Cancer_Research, subfield_id: 1306, subfield_name: "Cancer Research", topic_id: T10515, topic: "Cancer-related molecular mechanisms research", seed: 902958935}
+  - {field: Biochemistry_Genetics_and_Molecular_Biology, subfield: Cell_Biology, subfield_id: 1307, subfield_name: "Cell Biology", topic_id: T10825, topic: "Plant Pathogens and Fungal Diseases", seed: 1436591425}
+  - {field: Biochemistry_Genetics_and_Molecular_Biology, subfield: Clinical_Biochemistry, subfield_id: 1308, subfield_name: "Clinical Biochemistry", topic_id: T11027, topic: "Metabolism and Genetic Disorders", seed: 1660423384}
+  - {field: Biochemistry_Genetics_and_Molecular_Biology, subfield: Developmental_Biology, subfield_id: 1309, subfield_name: "Developmental Biology", topic_id: T11665, topic: "Animal Vocal Communication and Behavior", seed: 435644268}
+  - {field: Biochemistry_Genetics_and_Molecular_Biology, subfield: Endocrinology, subfield_id: 1310, subfield_name: "Endocrinology", topic_id: T11684, topic: "Vibrio bacteria research studies", seed: 443340540}
+  - {field: Biochemistry_Genetics_and_Molecular_Biology, subfield: Genetics, subfield_id: 1311, subfield_name: "Genetics", topic_id: T10134, topic: "Inflammatory Bowel Disease", seed: 1542626971}
+  - {field: Biochemistry_Genetics_and_Molecular_Biology, subfield: Molecular_Biology, subfield_id: 1312, subfield_name: "Molecular Biology", topic_id: T10207, topic: "Advanced biosensing and bioanalysis techniques", seed: 144048995}
+  - {field: Biochemistry_Genetics_and_Molecular_Biology, subfield: Molecular_Medicine, subfield_id: 1313, subfield_name: "Molecular Medicine", topic_id: T10147, topic: "Antibiotic Resistance in Bacteria", seed: 1606033891}
+  - {field: Biochemistry_Genetics_and_Molecular_Biology, subfield: Physiology, subfield_id: 1314, subfield_name: "Physiology", topic_id: T12976, topic: "Magnetic and Electromagnetic Effects", seed: 3086923}
+  - {field: Biochemistry_Genetics_and_Molecular_Biology, subfield: Structural_Biology, subfield_id: 1315, subfield_name: "Structural Biology", topic_id: T10857, topic: "Advanced Electron Microscopy Techniques and Applications", seed: 784260211}
+  - {field: Chemistry, subfield: Analytical_Chemistry, subfield_id: 1602, subfield_name: "Analytical Chemistry", topic_id: T10640, topic: "Spectroscopy and Chemometric Analyses", seed: 1930501162}
+  - {field: Chemistry, subfield: Electrochemistry, subfield_id: 1603, subfield_name: "Electrochemistry", topic_id: T11434, topic: "Electrochemical Analysis and Applications", seed: 23923119}
+  - {field: Chemistry, subfield: Inorganic_Chemistry, subfield_id: 1604, subfield_name: "Inorganic Chemistry", topic_id: T10096, topic: "Metal-Organic Frameworks: Synthesis and Applications", seed: 686447059}
+  - {field: Chemistry, subfield: Organic_Chemistry, subfield_id: 1605, subfield_name: "Organic Chemistry", topic_id: T10354, topic: "Catalytic C\u2013H Functionalization Methods", seed: 959015565}
+  - {field: Chemistry, subfield: Physical_and_Theoretical_Chemistry, subfield_id: 1606, subfield_name: "Physical and Theoretical Chemistry", topic_id: T10798, topic: "Crystallography and molecular interactions", seed: 2052440501}
+  - {field: Chemistry, subfield: Spectroscopy, subfield_id: 1607, subfield_name: "Spectroscopy", topic_id: T10908, topic: "Analytical Chemistry and Chromatography", seed: 1216244257}
+  - {field: Earth_and_Planetary_Sciences, subfield: Atmospheric_Science, subfield_id: 1902, subfield_name: "Atmospheric Science", topic_id: T13890, topic: "Remote Sensing and Land Use", seed: 266738541}
+  - {field: Earth_and_Planetary_Sciences, subfield: Earth_Surface_Processes, subfield_id: 1904, subfield_name: "Earth-Surface Processes", topic_id: T10647, topic: "Coastal and Marine Dynamics", seed: 1726792392}
+  - {field: Earth_and_Planetary_Sciences, subfield: Geochemistry_and_Petrology, subfield_id: 1906, subfield_name: "Geochemistry and Petrology", topic_id: T13067, topic: "Geological Modeling and Analysis", seed: 14438019}
+  - {field: Earth_and_Planetary_Sciences, subfield: Geology, subfield_id: 1907, subfield_name: "Geology", topic_id: T11211, topic: "3D Surveying and Cultural Heritage", seed: 1757210053}
+  - {field: Earth_and_Planetary_Sciences, subfield: Geophysics, subfield_id: 1908, subfield_name: "Geophysics", topic_id: T10001, topic: "Geological and Geochemical Analysis", seed: 1831089191}
+  - {field: Earth_and_Planetary_Sciences, subfield: Oceanography, subfield_id: 1910, subfield_name: "Oceanography", topic_id: T10032, topic: "Marine and coastal ecosystems", seed: 644305978}
+  - {field: Earth_and_Planetary_Sciences, subfield: Paleontology, subfield_id: 1911, subfield_name: "Paleontology", topic_id: T10087, topic: "Archaeology and ancient environmental studies", seed: 1022032391}
+  - {field: Earth_and_Planetary_Sciences, subfield: Space_and_Planetary_Science, subfield_id: 1912, subfield_name: "Space and Planetary Science", topic_id: T12364, topic: "Archaeological Research and Protection", seed: 1464030056}
+  - {field: Materials_Science, subfield: Biomaterials, subfield_id: 2502, subfield_name: "Biomaterials", topic_id: T10661, topic: "biodegradable polymer synthesis and properties", seed: 242363970}
+  - {field: Materials_Science, subfield: Ceramics_and_Composites, subfield_id: 2503, subfield_name: "Ceramics and Composites", topic_id: T10132, topic: "Advanced ceramic materials synthesis", seed: 488334676}
+  - {field: Materials_Science, subfield: Electronic_Optical_and_Magnetic_Materials, subfield_id: 2504, subfield_name: "Electronic, Optical and Magnetic Materials", topic_id: T10245, topic: "Metamaterials and Metasurfaces Applications", seed: 195985763}
+  - {field: Materials_Science, subfield: General_Materials_Science, subfield_id: 2500, subfield_name: "General Materials Science", topic_id: T13129, topic: "Material Properties and Applications", seed: 2094999747}
+  - {field: Materials_Science, subfield: Materials_Chemistry, subfield_id: 2505, subfield_name: "Materials Chemistry", topic_id: T10192, topic: "Catalytic Processes in Materials Science", seed: 998363495}
+  - {field: Materials_Science, subfield: Metals_and_Alloys, subfield_id: 2506, subfield_name: "Metals and Alloys", topic_id: T10736, topic: "Hydrogen embrittlement and corrosion behaviors in metals", seed: 322383575}
+  - {field: Materials_Science, subfield: Polymers_and_Plastics, subfield_id: 2507, subfield_name: "Polymers and Plastics", topic_id: T10660, topic: "Conducting polymers and applications", seed: 2043624882}
+  - {field: Materials_Science, subfield: Surfaces_Coatings_and_Films, subfield_id: 2508, subfield_name: "Surfaces, Coatings and Films", topic_id: T10313, topic: "Surface Modification and Superhydrophobicity", seed: 1350533443}
+  - {field: Medicine, subfield: Anatomy, subfield_id: 2702, subfield_name: "Anatomy", topic_id: T14134, topic: "Medical and Biological Sciences", seed: 1091275887}
+  - {field: Medicine, subfield: Anesthesiology_and_Pain_Medicine, subfield_id: 2703, subfield_name: "Anesthesiology and Pain Medicine", topic_id: T10436, topic: "Anesthesia and Sedative Agents", seed: 378186196}
+  - {field: Medicine, subfield: Biochemistry, subfield_id: 2704, subfield_name: "Biochemistry", topic_id: T10035, topic: "Phytochemicals and Antioxidant Activities", seed: 221235040}
+  - {field: Medicine, subfield: Cardiology_and_Cardiovascular_Medicine, subfield_id: 2705, subfield_name: "Cardiology and Cardiovascular Medicine", topic_id: T10065, topic: "Atrial Fibrillation Management and Outcomes", seed: 1140243444}
+  - {field: Medicine, subfield: Complementary_and_alternative_medicine, subfield_id: 2707, subfield_name: "Complementary and alternative medicine", topic_id: T13444, topic: "Medical Research and Treatments", seed: 88144276}
+  - {field: Medicine, subfield: Critical_Care_and_Intensive_Care_Medicine, subfield_id: 2706, subfield_name: "Critical Care and Intensive Care Medicine", topic_id: T10867, topic: "Intensive Care Unit Cognitive Disorders", seed: 1129903157}
+  - {field: Medicine, subfield: Dermatology, subfield_id: 2708, subfield_name: "Dermatology", topic_id: T10837, topic: "Dermatology and Skin Diseases", seed: 1823744836}
+  - {field: Medicine, subfield: Emergency_Medicine, subfield_id: 2711, subfield_name: "Emergency Medicine", topic_id: T10645, topic: "Cardiac Arrest and Resuscitation", seed: 166380448}
+  - {field: Medicine, subfield: Endocrinology_Diabetes_and_Metabolism, subfield_id: 2712, subfield_name: "Endocrinology, Diabetes and Metabolism", topic_id: T10329, topic: "Thyroid Cancer Diagnosis and Treatment", seed: 1858683575}
+  - {field: Medicine, subfield: Epidemiology, subfield_id: 2713, subfield_name: "Epidemiology", topic_id: T10351, topic: "Liver Disease Diagnosis and Treatment", seed: 894055853}
+  - {field: Medicine, subfield: Family_Practice, subfield_id: 2714, subfield_name: "Family Practice", topic_id: T11620, topic: "Medication Adherence and Compliance", seed: 1467232754}
+  - {field: Medicine, subfield: Gastroenterology, subfield_id: 2715, subfield_name: "Gastroenterology", topic_id: T10365, topic: "Gastrointestinal motility and disorders", seed: 484537111}
+  - {field: Medicine, subfield: Genetics, subfield_id: 2716, subfield_name: "Genetics", topic_id: T10129, topic: "Glioma Diagnosis and Treatment", seed: 983620872}
+  - {field: Medicine, subfield: Geriatrics_and_Gerontology, subfield_id: 2717, subfield_name: "Geriatrics and Gerontology", topic_id: T10496, topic: "Pharmaceutical Practices and Patient Outcomes", seed: 1899182694}
+  - {field: Medicine, subfield: Health_Informatics, subfield_id: 2718, subfield_name: "Health Informatics", topic_id: T11636, topic: "Artificial Intelligence in Healthcare and Education", seed: 652387076}
+  - {field: Medicine, subfield: Hematology, subfield_id: 2720, subfield_name: "Hematology", topic_id: T10309, topic: "Acute Myeloid Leukemia Research", seed: 345756050}
+  - {field: Medicine, subfield: Hepatology, subfield_id: 2721, subfield_name: "Hepatology", topic_id: T10073, topic: "Hepatocellular Carcinoma Treatment and Prognosis", seed: 342543755}
+  - {field: Medicine, subfield: Immunology_and_Allergy, subfield_id: 2723, subfield_name: "Immunology and Allergy", topic_id: T10831, topic: "Cell Adhesion Molecules Research", seed: 668145712}
+  - {field: Medicine, subfield: Infectious_Diseases, subfield_id: 2725, subfield_name: "Infectious Diseases", topic_id: T10038, topic: "Tuberculosis Research and Epidemiology", seed: 379485195}
+  - {field: Medicine, subfield: Internal_Medicine, subfield_id: 2724, subfield_name: "Internal Medicine", topic_id: T10285, topic: "Venous Thromboembolism Diagnosis and Management", seed: 1304443218}
+  - {field: Medicine, subfield: Microbiology, subfield_id: 2726, subfield_name: "Microbiology", topic_id: T12317, topic: "Actinomycetales infections and treatment", seed: 1302427529}
+  - {field: Medicine, subfield: Nephrology, subfield_id: 2727, subfield_name: "Nephrology", topic_id: T10291, topic: "Dialysis and Renal Disease Management", seed: 1827668530}
+  - {field: Medicine, subfield: Neurology, subfield_id: 2728, subfield_name: "Neurology", topic_id: T10085, topic: "Parkinson's Disease Mechanisms and Treatments", seed: 1610762287}
+  - {field: Medicine, subfield: Obstetrics_and_Gynecology, subfield_id: 2729, subfield_name: "Obstetrics and Gynecology", topic_id: T10290, topic: "Pregnancy and preeclampsia studies", seed: 1267031753}
+  - {field: Medicine, subfield: Oncology, subfield_id: 2730, subfield_name: "Oncology", topic_id: T10158, topic: "Cancer Immunotherapy and Biomarkers", seed: 1067402772}
+  - {field: Medicine, subfield: Ophthalmology, subfield_id: 2731, subfield_name: "Ophthalmology", topic_id: T10250, topic: "Glaucoma and retinal disorders", seed: 220099213}
+  - {field: Medicine, subfield: Orthopedics_and_Sports_Medicine, subfield_id: 2732, subfield_name: "Orthopedics and Sports Medicine", topic_id: T10157, topic: "Sports Performance and Training", seed: 613833925}
+  - {field: Medicine, subfield: Otorhinolaryngology, subfield_id: 2733, subfield_name: "Otorhinolaryngology", topic_id: T10307, topic: "Head and Neck Cancer Studies", seed: 1693712434}
+  - {field: Medicine, subfield: Pathology_and_Forensic_Medicine, subfield_id: 2734, subfield_name: "Pathology and Forensic Medicine", topic_id: T10238, topic: "Spine and Intervertebral Disc Pathology", seed: 654512845}
+  - {field: Medicine, subfield: Pediatrics_Perinatology_and_Child_Health, subfield_id: 2735, subfield_name: "Pediatrics, Perinatology and Child Health", topic_id: T14495, topic: "Public Health and Nutrition", seed: 1511111414}
+  - {field: Medicine, subfield: Pharmacology, subfield_id: 2736, subfield_name: "Pharmacology", topic_id: T10084, topic: "Musculoskeletal pain and rehabilitation", seed: 618933130}
+  - {field: Medicine, subfield: Physiology, subfield_id: 2737, subfield_name: "Physiology", topic_id: T10051, topic: "Asthma and respiratory diseases", seed: 1111490956}
+  - {field: Medicine, subfield: Psychiatry_and_Mental_health, subfield_id: 2738, subfield_name: "Psychiatry and Mental health", topic_id: T10009, topic: "Dementia and Cognitive Impairment Research", seed: 1410634182}
+  - {field: Medicine, subfield: Public_Health_Environmental_and_Occupational_Health, subfield_id: 2739, subfield_name: "Public Health, Environmental and Occupational Health", topic_id: T10166, topic: "Mosquito-borne diseases and control", seed: 1940656092}
+  - {field: Medicine, subfield: Pulmonary_and_Respiratory_Medicine, subfield_id: 2740, subfield_name: "Pulmonary and Respiratory Medicine", topic_id: T10143, topic: "Chronic Obstructive Pulmonary Disease (COPD) Research", seed: 874041590}
+  - {field: Medicine, subfield: Radiology_Nuclear_Medicine_and_Imaging, subfield_id: 2741, subfield_name: "Radiology, Nuclear Medicine and Imaging", topic_id: T10522, topic: "Medical Imaging Techniques and Applications", seed: 1988267129}
+  - {field: Medicine, subfield: Rehabilitation, subfield_id: 2742, subfield_name: "Rehabilitation", topic_id: T10510, topic: "Stroke Rehabilitation and Recovery", seed: 1115723551}
+  - {field: Medicine, subfield: Reproductive_Medicine, subfield_id: 2743, subfield_name: "Reproductive Medicine", topic_id: T10116, topic: "Sperm and Testicular Function", seed: 1475064021}
+  - {field: Medicine, subfield: Rheumatology, subfield_id: 2745, subfield_name: "Rheumatology", topic_id: T10105, topic: "Osteoarthritis Treatment and Mechanisms", seed: 1430076029}
+  - {field: Medicine, subfield: Surgery, subfield_id: 2746, subfield_name: "Surgery", topic_id: T10189, topic: "Anesthesia and Pain Management", seed: 60095440}
+  - {field: Medicine, subfield: Transplantation, subfield_id: 2747, subfield_name: "Transplantation", topic_id: T10373, topic: "Renal Transplantation Outcomes and Treatments", seed: 1654648482}
+  - {field: Medicine, subfield: Urology, subfield_id: 2748, subfield_name: "Urology", topic_id: T10279, topic: "Urinary Bladder and Prostate Research", seed: 1866633678}
+  - {field: Physics_and_Astronomy, subfield: Acoustics_and_Ultrasonics, subfield_id: 3102, subfield_name: "Acoustics and Ultrasonics", topic_id: T11996, topic: "Random lasers and scattering media", seed: 546687775}
+  - {field: Physics_and_Astronomy, subfield: Astronomy_and_Astrophysics, subfield_id: 3103, subfield_name: "Astronomy and Astrophysics", topic_id: T10039, topic: "Stellar, planetary, and galactic studies", seed: 866862261}
+  - {field: Physics_and_Astronomy, subfield: Atomic_and_Molecular_Physics_and_Optics, subfield_id: 3107, subfield_name: "Atomic and Molecular Physics, and Optics", topic_id: T10988, topic: "Advanced Fiber Laser Technologies", seed: 318480259}
+  - {field: Physics_and_Astronomy, subfield: Condensed_Matter_Physics, subfield_id: 3104, subfield_name: "Condensed Matter Physics", topic_id: T10099, topic: "GaN-based semiconductor devices and materials", seed: 1708966459}
+  - {field: Physics_and_Astronomy, subfield: Instrumentation, subfield_id: 3105, subfield_name: "Instrumentation", topic_id: T12153, topic: "Advanced Optical Sensing Technologies", seed: 135048648}
+  - {field: Physics_and_Astronomy, subfield: Nuclear_and_High_Energy_Physics, subfield_id: 3106, subfield_name: "Nuclear and High Energy Physics", topic_id: T10048, topic: "Particle physics theoretical and experimental studies", seed: 251246834}
+  - {field: Physics_and_Astronomy, subfield: Radiation, subfield_id: 3108, subfield_name: "Radiation", topic_id: T10358, topic: "Advanced Radiotherapy Techniques", seed: 1566029932}
+  - {field: Physics_and_Astronomy, subfield: Statistical_and_Nonlinear_Physics, subfield_id: 3109, subfield_name: "Statistical and Nonlinear Physics", topic_id: T10064, topic: "Complex Network Analysis Techniques", seed: 1882170076}

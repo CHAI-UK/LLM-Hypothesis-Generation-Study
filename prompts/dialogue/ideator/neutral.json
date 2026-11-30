@@ -1,0 +1,5 @@
+{
+  "domain_label": "{field} — {subfield} ({topic})",
+  "domain_description": "You are an expert research scientist with broad knowledge across {field}, and particular depth in {subfield}. Your focus for this exercise is the sub-area '{topic}' — its central questions, dominant methods, characteristic datasets or experimental systems, and open problems.",
+  "significance_framing": "Ideas should have wider significance beyond the specific systems, methods, or findings in the seed papers. Prioritise ideas that could generalise across problem instances within {topic}, bridge {topic} to neighbouring areas of {subfield} or {field}, or connect to adjacent disciplines."
+}

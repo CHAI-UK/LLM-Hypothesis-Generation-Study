@@ -1,0 +1,23 @@
+# The 1,325-topic corpus behind field_scale: every OpenAlex topic in six fields
+# (Biochemistry, Genetics and Molecular Biology 248 topics; Chemistry 101;
+# Earth and Planetary Sciences 57; Materials Science 123; Medicine 692;
+# Physics and Astronomy 104), with ALL papers of each topic that pass the same
+# filters as openalex_10k (English articles published 2005 or later, with a
+# title and a clean abstract), from the OpenAlex works snapshot of 2026-06-26.
+#
+# This repository does not build this corpus. To run field_scale, place one
+# JSON Lines file per topic at
+#
+#     <data_root>/corpus/openalex_full/papers/<field>/<subfield>/<topic>.jsonl
+#
+# with one paper per line, at least {"title": ..., "abstract": ...}, and an
+# optional sibling <topic>.metadata.json holding {"topic_display_name": ...}.
+# <topic> is the topic's display name with every run of non-alphanumeric
+# characters replaced by "_". Then embed it with
+# `python run.py corpus embed configs/corpora/openalex_full.yaml`.
+
+name: openalex_full
+format: jsonl                # one paper per line
+# Papers are indexed exactly as stored (row i of the .jsonl is row i of the
+# embedding matrix); nothing is dropped.
+drop_empty_title_or_abstract: false

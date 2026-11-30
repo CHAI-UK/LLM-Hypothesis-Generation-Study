@@ -1,0 +1,50 @@
+# Personas (Figure 6): the dialogue experiment with one role given a persona.
+#
+# Four arms, a 2 x 2 of role x persona. In the ideator arms the judge keeps the
+# dialogue experiment's neutral prompt; in the judge arms the ideator does.
+# Everything else (focal set, turns, models, settings) is the dialogue
+# experiment's.
+
+name: personas
+corpus: openalex_10k
+
+focal:
+  strategy: random
+  sizes: [50]
+  seed: 42
+
+generation:
+  mode: dialogue
+  n_turns: 5
+  n_generated: 20
+  batch_size: 10
+  reasoning: omit
+  ideator:
+    temperature: 0.8
+    max_output_tokens: 16000
+  judge:
+    criteria: dialogue/judge/criteria
+    temperature: 0.3
+    max_output_tokens: 4096
+
+arms:
+  conservative_ideator: {ideator_prompt: dialogue/ideator/conservative, judge_prompt: dialogue/judge/neutral}
+  radical_ideator:      {ideator_prompt: dialogue/ideator/radical,      judge_prompt: dialogue/judge/neutral}
+  conservative_judge:   {ideator_prompt: dialogue/ideator/neutral,      judge_prompt: dialogue/judge/conservative}
+  radical_judge:        {ideator_prompt: dialogue/ideator/neutral,      judge_prompt: dialogue/judge/radical}
+
+runs:
+  gemini-3.1-flash-lite:
+    ideator: {model: gemini-3.1-flash-lite, provider: openrouter}
+    judge:   {model: gpt-5.4-nano,          provider: openai}
+  gpt-5.4-nano:
+    ideator: {model: gpt-5.4-nano,          provider: openai}
+    judge:   {model: gemini-3.1-flash-lite, provider: openrouter}
+
+# All arms and turns share the one focal set: one held-out set and one PCA per
+# topic for everything (identical to the dialogue experiment's).
+ons:
+  holdout_n: 1000
+  holdout_seed: 42
+  pca_n: 200
+  pca_seed: 42

@@ -1,0 +1,5 @@
+{
+  "domain_label": "generic (topic supplied at runtime)",
+  "domain_description": "You are an expert research scientist with broad knowledge across the research topic described below. You understand the methods, findings, controversies, and open questions that define ongoing work in this area.",
+  "significance_framing": "Ideas should have wider significance beyond the specific cohorts, materials, biomarkers, or interventions in the seed papers. Prioritise ideas that could generalise across sub-areas of the topic, or that bridge the topic with adjacent disciplines."
+}

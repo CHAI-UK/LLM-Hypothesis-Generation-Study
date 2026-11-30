@@ -1,0 +1,10 @@
+# Where inputs and outputs live. Relative paths are resolved against the
+# repository root. To change them without editing this file, either copy it to
+# configs/paths.local.yaml (git-ignored; it takes precedence) or set the
+# environment variable named in brackets.
+
+data_root: data                                  # [DATA_ROOT] corpora and all experiment outputs
+hf_home: data/hf-cache                           # [HF_HOME] Hugging Face model cache
+openalex_snapshot: data/openalex/works-by-topic  # [OPENALEX_SNAPSHOT] see README, "Corpora"
+results: results                                 # [RESULTS_DIR] aggregate tables the figures read
+figures: outputs/figures                         # [FIGURES_DIR] rendered figures
