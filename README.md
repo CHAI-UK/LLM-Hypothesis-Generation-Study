@@ -109,8 +109,7 @@ python run.py figures fig3 --pool unweighted    # a figure's per-topic variant
 python run.py figures fig2 --no-sig-fill        # options are passed to the figure
 ```
 
-Each figure also prints its estimates (median and 95% bootstrap CI per cell)
-and a summary sentence.
+Expected output: Figures 2–6 are written to `outputs/figures/`. The command also prints the estimated statistics, 95% bootstrap confidence intervals and summary text for each figure.
 
 No non-standard hardware is required to reproduce Figures 2–6 from the supplied result tables. This workflow runs on CPU and does not require a GPU.
 
