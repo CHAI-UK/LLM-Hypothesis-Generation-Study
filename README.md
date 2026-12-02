@@ -111,6 +111,8 @@ python run.py figures fig2 --no-sig-fill        # options are passed to the figu
 
 Expected output: Figures 2–6 are written to `outputs/figures/`. The command also prints the estimated statistics, 95% bootstrap confidence intervals and summary text for each figure.
 
+Typical runtime: about 10-18 seconds on a standard desktop computer.
+
 No non-standard hardware is required to reproduce Figures 2–6 from the supplied result tables. This workflow runs on CPU and does not require a GPU.
 
 ## Running the full pipeline
