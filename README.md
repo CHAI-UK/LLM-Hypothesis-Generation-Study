@@ -48,6 +48,8 @@ runs the same stages:
 corpus ─► embed corpus ─► focal sets ─► generate ─► embed generated ─► ONS ─► aggregate ─► figures
 ```
 
+Tested on Ubuntu 22.04.5 LTS. The attached Docker environment was used for the reported analyses (see also Installation).
+
 ## Repository layout
 
 ```
@@ -108,6 +110,8 @@ python run.py figures fig2 --no-sig-fill        # options are passed to the figu
 Each figure also prints its estimates (median and 95% bootstrap CI per cell)
 and a summary sentence.
 
+No non-standard hardware is required to reproduce Figures 2–6 from the supplied result tables. This workflow runs on CPU and does not require a GPU.
+
 ## Running the full pipeline
 
 Every stage is one command. `<experiment>` is a name in `configs/experiments/`.
@@ -163,6 +167,7 @@ data/<experiment>/ons/pca<N>/...                  per-topic scores, aggregate.cs
 `ons` is CPU-only: about 40 minutes with 8 CPUs for all 1,325 field-scale
 topics and eight generators, minutes for the other experiments.
 
+GPU acceleration is recommended for embedding the full corpus and generated papers but is not required for the figure-reproduction demo. LLM-generation stages require access to the relevant model APIs.
 
 ## Corpora
 
