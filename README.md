@@ -273,7 +273,7 @@ The configs record how the published runs were actually made, including:
 
 ## License
 
-To be added.
+This code is released under the Apache License 2.0. See `LICENSE` for details.
 
 ## Citation
 
