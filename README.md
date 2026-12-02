@@ -277,4 +277,13 @@ This code is released under the Apache License 2.0. See `LICENSE` for details.
 
 ## Citation
 
-To be added.
+```bibtex
+@misc{liu2026largelanguagemodelsextend,
+      title={Large Language Models Extend Known Research But Do Not Create New Research Directions},
+      author={Zhihua Liu and Kurt Butler and Damian Machlanski and Danilo Bueno and Sotirios A. Tsaftaris},
+      year={2026},
+      eprint={2610.17439},
+      archivePrefix={arXiv},
+      primaryClass={cs.AI},
+      url={https://arxiv.org/abs/2610.17439},
+}
