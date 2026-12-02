@@ -83,6 +83,8 @@ docker run --rm -v "$PWD":/workspace -w /workspace llm-ideas python run.py --hel
 pip install -r requirements.txt
 ```
 
+Typical installation time: approximately 5-10 minutes on a standard desktop computer with a broadband internet connection, excluding installation of Python and platform-specific PyTorch.
+
 **API keys.** Only the `generate` stage calls LLM APIs. Copy `.env.example` to
 `.env` and fill in your keys:
 
